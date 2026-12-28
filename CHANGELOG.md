@@ -5,6 +5,12 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
 ## Unreleased
 
+### Changed
+
+- **RareMachine now lives at `https://raremachine.io`.** New installs use it with
+  nothing to configure. A site already paired with the previous address keeps
+  using it, and `raremachines_base_url` in site_config still overrides both.
+
 ### Fixed
 
 - **`receive_whatsapp_lead` Incoming path no longer drops when no Frappe
@@ -60,15 +66,15 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
   new fields) creates brochure/company-profile Attach fields immediately
   instead of waiting for a future migrate.
 - **`install.py`'s `_ensure_whatsapp_intake_customizations` no longer
-  hardcodes Nest Healthcare's Lead field shape.** Every client who enabled
+  hardcodes one client's Lead field shape.** Every client who enabled
   `whatsapp_intake_enabled` used to get the exact same
   `enquiry_type`/`market_type`/`regulated_status`/`certificate` fields —
   now the installer only creates the FIXED infra fields every client needs
   regardless of business shape (section/column layout, `brochure_type`,
   `brochure_pdf`, the sent/timestamp bookkeeping fields). Business fields
   are pushed per-client via `sync_lead_fields` above. **Operational note:**
-  a site that was already running the old hardcoded fields (Nest
-  Healthcare) keeps them — nothing is deleted by this change — but a fresh
+  a site that was already running the old hardcoded fields (an earlier
+  install) keeps them — nothing is deleted by this change — but a fresh
   site now needs one `sync_lead_fields` call (from Conduit's `/ops`, or a
   one-off script) before the guided-intake engine can write those fields to
   a Lead.

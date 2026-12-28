@@ -1,7 +1,7 @@
 [project]
 name = "raremachines"
 authors = [
-    { name = "Whitefield Labs", email = "contact@whitesense.in"}
+    { name = "Whitefield Labs", email = "contact@raremachine.io"}
 ]
 description = "Operate your Frappe CRM from WhatsApp chat"
 # Must match the framework, not just this app's own syntax needs: Frappe v16
@@ -28,12 +28,12 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://whitesense.in"
+Homepage = "https://raremachine.io"
 Source = "https://github.com/WhitesenseAI/raremachines-frappe-connector"
 Issues = "https://github.com/WhitesenseAI/raremachines-frappe-connector/issues"
-Support = "https://whitesense.in/support"
-Privacy = "https://whitesense.in/privacy"
-Terms = "https://whitesense.in/terms"
+Support = "https://raremachine.io/support"
+Privacy = "https://raremachine.io/privacy"
+Terms = "https://raremachine.io/terms"
 Documentation = "https://github.com/WhitesenseAI/raremachines-frappe-connector/tree/version-16/docs"
 
 [build-system]

@@ -5,7 +5,7 @@ you are working on the app itself, see the [Development](../README.md#developmen
 section of the main README instead.
 
 This app connects your Frappe CRM site to
-[RareMachine](https://whitesense.in), so your team can work the CRM from
+[RareMachine](https://raremachine.io), so your team can work the CRM from
 WhatsApp — ask about leads and deals, and make changes, in chat. Your Frappe
 site stays the system of record. RareMachine reads from it when you ask, and
 writes to it when you approve.
@@ -17,7 +17,7 @@ writes to it when you approve.
 - A Frappe site running **Frappe v16**, with the **Frappe CRM** app installed.
 - The **System Manager** role on that site — linking the site is an
   administrator action.
-- A RareMachine account. Sign up at [whitesense.in](https://whitesense.in).
+- A RareMachine account. Sign up at [raremachine.io](https://raremachine.io).
 - The site must be reachable from the internet over **https**. RareMachine
   calls it back during linking to confirm you own it.
 
@@ -33,11 +33,11 @@ it on the site from the Apps tab.
 ### Your own bench
 
 The bench app directory **must be named `raremachines`** — it has to match
-`app_name` in `hooks.py` — so clone it into that name explicitly:
+`app_name` in `hooks.py`, which `bench get-app` takes care of:
 
 ```bash
 cd /path/to/frappe-bench
-git clone https://github.com/WhitesenseAI/raremachines-frappe-connector.git apps/raremachines
+bench get-app https://github.com/WhitesenseAI/raremachines-frappe-connector.git --branch version-16
 
 bench --site your-site install-app raremachines
 bench --site your-site migrate
@@ -47,7 +47,7 @@ bench restart
 Make sure `sites/apps.txt` lists `raremachines`.
 
 There is nothing to configure. The app talks to RareMachine at
-`https://whitesense.in` and to no other host.
+`https://raremachine.io` and to no other host.
 
 ---
 
@@ -112,7 +112,7 @@ suggests — nobody gains access until someone clicks Invite and completes their
 own Frappe login.
 
 Your business records are never copied to RareMachine. Full detail:
-[whitesense.in/privacy](https://whitesense.in/privacy).
+[raremachine.io/privacy](https://raremachine.io/privacy).
 
 ---
 
@@ -125,7 +125,7 @@ Errors appear on the RareMachines Settings page. What each one means:
 | That RareMachine workspace is already linked to a different Frappe site | The workspace points at another site. In RareMachine, disconnect that site first — or tick **Replace** when you link, which drops the old link and every teammate's personal login for it. |
 | This Frappe site is already linked to a different RareMachine workspace | Someone else linked this site. Ask that workspace's admin to disconnect, or join their workspace instead of linking the site again. |
 | Connect link expired | The link is single-use and short-lived. Click *Connect with RareMachine* again. |
-| Could not reach RareMachine | Your Frappe site could not make an outbound connection. Check egress/firewall rules allow it to reach `whitesense.in`. |
+| Could not reach RareMachine | Your Frappe site could not make an outbound connection. Check egress/firewall rules allow it to reach `raremachine.io`. |
 | RareMachine could not reach this site at the URL it was given | RareMachine calls your site back during linking to prove it is reachable at the URL you entered. Check the site is reachable from the internet at that exact URL, including https. |
 | RareMachine rejected this site's URL | The URL must be a public https address. Private, loopback and internal addresses are refused on purpose. |
 | You need the System Manager role on this site | Linking is an administrator action. Sign in to Frappe as a System Manager and retry. |
@@ -155,6 +155,6 @@ longer reach.
 
 ## Help
 
-- **Support:** [whitesense.in/support](https://whitesense.in/support) · contact@whitesense.in
-- **Privacy:** [whitesense.in/privacy](https://whitesense.in/privacy)
-- **Terms:** [whitesense.in/terms](https://whitesense.in/terms)
+- **Support:** [raremachine.io/support](https://raremachine.io/support) · contact@raremachine.io
+- **Privacy:** [raremachine.io/privacy](https://raremachine.io/privacy)
+- **Terms:** [raremachine.io/terms](https://raremachine.io/terms)

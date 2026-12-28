@@ -765,10 +765,8 @@ class TestGuidedIntakeEndpoints(unittest.TestCase):
 		self.assertIn("_ensure_whatsapp_intake_customizations", src)
 		self.assertIn("whatsapp_intake_enabled", src)
 
-	def test_nest_specific_seed_data_is_not_in_the_shared_install_hooks(self):
-		"""Certificate names and brochure email copy are Nest Healthcare's own
-		business content — they must live in `setup_nest_healthcare.py`
-		(run once, by hand, against Nest's site only), never in
+	def test_client_specific_seed_data_is_not_in_the_shared_install_hooks(self):
+		"""One client's own business content must never be seeded by
 		`install.py`'s `after_install`/`after_migrate`, which run on every
 		site that installs this shared app."""
 		import inspect
@@ -776,11 +774,7 @@ class TestGuidedIntakeEndpoints(unittest.TestCase):
 		import raremachines.install as install
 
 		src = inspect.getsource(install)
-		# Checks the actual leak indicators (certificate names, seeded email
-		# copy) — not a bare "Nest Healthcare" string match, which would also
-		# flag the module's own legitimate explanatory prose about why this
-		# gate exists.
-		for leaked_string in ("WHO-GMP", "Cambodia", "Afghanistan", "brochure from Nest Healthcare"):
+		for leaked_string in ("WHO-GMP", "brochure from "):
 			self.assertNotIn(leaked_string, src, f"{leaked_string!r} must not appear in install.py")
 
 	def test_guided_intake_fields_are_length_capped_before_a_lead_save(self):

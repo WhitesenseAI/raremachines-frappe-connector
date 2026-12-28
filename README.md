@@ -1,10 +1,10 @@
 # RareMachine for Frappe CRM (`raremachines`)
 
-Connects a Frappe CRM site to **[RareMachine](https://whitesense.in)**, so your
+Connects a Frappe CRM site to **[RareMachine](https://raremachine.io)**, so your
 team can work their CRM from WhatsApp — ask about leads and deals, and make
 changes, in chat.
 
-RareMachine is a hosted service at **https://whitesense.in**. This app is the
+RareMachine is a hosted service at **https://raremachine.io**. This app is the
 piece that runs on your Frappe site and links the two.
 
 This app is **not** a second CRM. It does **not** store leads, deals or
@@ -24,14 +24,14 @@ copy of your CRM rows.
 | **Module** | RareMachine |
 | **License** | GPL-3.0 |
 | **Frappe** | v16 (bench or Frappe Cloud) |
-| **Service** | [whitesense.in](https://whitesense.in) |
+| **Service** | [raremachine.io](https://raremachine.io) |
 
 ---
 
 ## How it fits together
 
 ```text
-┌──────────── RareMachine (whitesense.in) ────────────┐
+┌──────────── RareMachine (raremachine.io) ────────────┐
 │  Workspace · chat agent · connections UI             │
 │  Site link:  OAuth client id + secret                │
 │  Per user:   OAuth bearer token                      │
@@ -64,7 +64,7 @@ enforces their roles and User Permissions exactly as it does in Desk. There is
 - [Frappe Bench](https://github.com/frappe/bench), or Frappe Cloud with custom apps
 - **Frappe** v16
 - **Frappe CRM** (`crm`) installed on the same site
-- A **RareMachine** account at [whitesense.in](https://whitesense.in)
+- A **RareMachine** account at [raremachine.io](https://raremachine.io)
 - A System Manager (or Administrator) on the site, to pair it
 
 ---
@@ -73,24 +73,12 @@ enforces their roles and User Permissions exactly as it does in Desk. There is
 
 ### 1. Get the app onto the bench
 
-The bench app directory **must be named `raremachines`** — it has to match
-`app_name` in `hooks.py`. The repository has a different name, so clone it into
-the right folder explicitly:
-
 ```bash
 cd /path/to/frappe-bench
-git clone https://github.com/WhitesenseAI/raremachines-frappe-connector.git apps/raremachines
-```
-
-Make sure `sites/apps.txt` lists `raremachines`.
-
-Using `bench get-app` instead will create `apps/raremachines-frappe-connector`,
-which will not work until renamed:
-
-```bash
 bench get-app https://github.com/WhitesenseAI/raremachines-frappe-connector.git --branch version-16
-mv apps/raremachines-frappe-connector apps/raremachines
 ```
+
+This downloads the app into `apps/raremachines` and installs it into the bench.
 
 ### 2. Install on a site
 
@@ -100,7 +88,7 @@ bench --site your-site migrate
 bench --site your-site clear-cache
 ```
 
-There is nothing to configure. The app talks to **https://whitesense.in** and
+There is nothing to configure. The app talks to **https://raremachine.io** and
 to no other host.
 
 ### 3. Restart
@@ -151,7 +139,7 @@ works; the result is identical.
 ### What pairing does on your site
 
 - Creates or updates an **OAuth Client** named **RareMachine**
-- Registers the redirect URI `https://whitesense.in/api/integrations/frappe/callback`
+- Registers the redirect URI `https://raremachine.io/api/integrations/frappe/callback`
 - Generates an install id and install secret (HMAC material; the secret is
   never displayed on the form)
 - Sends the client credentials to RareMachine over TLS
@@ -177,7 +165,7 @@ and use the matching Frappe user.
 
 | Setting | Where | Notes |
 |---------|-------|-------|
-| RareMachine service | — | Fixed at `https://whitesense.in`; not configurable |
+| RareMachine service | — | `https://raremachine.io`; no setup needed |
 | Connection status | RareMachines Settings | Disconnected / Active / Error |
 | OAuth Client | Desk → OAuth Client → **RareMachine** | Created automatically when you pair |
 | Redirect URI | On that OAuth Client | Must match the RareMachine callback exactly |
@@ -279,7 +267,7 @@ Worth knowing:
 - **Every CRM action runs as the individual user**, on their own OAuth token,
   so your roles and record-level permissions apply exactly as in Desk. This app
   cannot widen anyone's access.
-- **This app contacts `https://whitesense.in` and nothing else.**
+- **This app contacts `https://raremachine.io` and nothing else.**
 - Secrets — the install secret and the OAuth client secret — are held in your
   site's own password store. They are never returned by any endpoint and never
   written to a log.
@@ -340,8 +328,8 @@ GPL-3.0 — see `license.txt`.
 ## Support
 
 - **Documentation:** [Install and use guide](https://github.com/WhitesenseAI/raremachines-frappe-connector/tree/version-16/docs)
-- **Support:** [whitesense.in/support](https://whitesense.in/support) · contact@whitesense.in
-- **Privacy:** [whitesense.in/privacy](https://whitesense.in/privacy)
-- **Terms:** [whitesense.in/terms](https://whitesense.in/terms)
+- **Support:** [raremachine.io/support](https://raremachine.io/support) · contact@raremachine.io
+- **Privacy:** [raremachine.io/privacy](https://raremachine.io/privacy)
+- **Terms:** [raremachine.io/terms](https://raremachine.io/terms)
 - **Source:** [WhitesenseAI/raremachines-frappe-connector](https://github.com/WhitesenseAI/raremachines-frappe-connector)
 - **Publisher:** Whitefield Labs

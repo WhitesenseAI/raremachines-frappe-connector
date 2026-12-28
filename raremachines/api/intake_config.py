@@ -3,7 +3,7 @@
 """
 Conduit -> Frappe push of the WhatsApp guided-intake Lead field schema.
 
-Historically this app's `install.py` hardcoded a Nest-Healthcare-shaped set
+Historically this app's `install.py` hardcoded a single-client set
 of `CRM Lead` fields (`enquiry_type`, `market_type`, `regulated_status`,
 `certificate`, ...) behind the single `whatsapp_intake_enabled` toggle, so
 EVERY client who opted in got the exact same fields — not client-configurable.
