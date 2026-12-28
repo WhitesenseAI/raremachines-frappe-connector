@@ -203,7 +203,7 @@ def _ensure_whatsapp_intake_customizations():
 
 	`raremachines` is ONE shared app installed on every client's own,
 	separate Frappe site — this function must never assume the site it's
-	running on is Nest Healthcare's. So the whole block is gated on
+	running on belongs to any particular client. So the whole block is gated on
 	`RareMachine Settings.whatsapp_intake_enabled` — off by default, an
 	explicit per-site opt-in (same manual-allowlist posture as the rest of
 	this app's access gating) — rather than always-on for every install.

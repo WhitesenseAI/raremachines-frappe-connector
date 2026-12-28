@@ -16,7 +16,11 @@ LOOPBACK_HOSTS = frozenset({"localhost", "127.0.0.1", "::1", "[::1]"})
 # The hosted RareMachine service. Every install talks to this unless the site
 # explicitly overrides it in site_config:
 #   "raremachines_base_url": "http://localhost:3000"
-DEFAULT_CONDUIT_BASE_URL = "https://whitesense.in"
+DEFAULT_CONDUIT_BASE_URL = "https://raremachine.io"
+
+# The previous default. A site that paired with it keeps using it: its credentials
+# were issued there, so moving it on upgrade would disconnect it.
+LEGACY_CONDUIT_BASE_URL = "https://whitesense.in"
 
 
 def normalize_conduit_base_url(raw: str) -> str:
@@ -51,7 +55,8 @@ def get_conduit_base_url() -> str:
 	Order:
 	1. site_config / common_site_config `raremachines_base_url` (explicit
 	   override), falling back to the pre-rename `conduit_base_url`
-	2. the hosted service
+	2. the previous default, if this site paired with it
+	3. the hosted service
 
 	There is deliberately NO inference from `developer_mode`. That flag belongs
 	to the SITE OWNER, not to this app: plenty of self-hosted benches and
@@ -71,4 +76,15 @@ def get_conduit_base_url() -> str:
 	override = frappe.conf.get("raremachines_base_url") or frappe.conf.get("conduit_base_url")
 	if override:
 		return normalize_conduit_base_url(str(override))
+	if _paired_with_legacy_url():
+		return LEGACY_CONDUIT_BASE_URL
 	return DEFAULT_CONDUIT_BASE_URL
+
+
+def _paired_with_legacy_url() -> bool:
+	# Absent on a first install, before the app's DocTypes are synced.
+	if not frappe.db.exists("DocType", "RareMachine Settings"):
+		return False
+	settings = frappe.get_single("RareMachine Settings")
+	stored = (settings.conduit_base_url or "").rstrip("/")
+	return bool(settings.paired_at) and stored == LEGACY_CONDUIT_BASE_URL

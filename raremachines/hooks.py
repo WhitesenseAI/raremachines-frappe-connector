@@ -2,7 +2,7 @@ app_name = "raremachines"
 app_title = "RareMachine"
 app_publisher = "Whitefield Labs"
 app_description = "Operate your Frappe CRM from WhatsApp chat"
-app_email = "contact@whitesense.in"
+app_email = "contact@raremachine.io"
 app_license = "gpl-3.0"
 app_icon = "octicon octicon-comment-discussion"
 app_color = "#2563eb"
@@ -10,10 +10,10 @@ source_link = "https://github.com/WhitesenseAI/raremachines-frappe-connector"
 
 # Required listing fields. Both resolve to real pages served by RareMachine
 # itself, not placeholders — keep them pointing at live URLs.
-app_home = "https://whitesense.in"
-support_url = "https://whitesense.in/support"
-privacy_policy_url = "https://whitesense.in/privacy"
-terms_of_service_url = "https://whitesense.in/terms"
+app_home = "https://raremachine.io"
+support_url = "https://raremachine.io/support"
+privacy_policy_url = "https://raremachine.io/privacy"
+terms_of_service_url = "https://raremachine.io/terms"
 documentation_url = "https://github.com/WhitesenseAI/raremachines-frappe-connector/tree/version-16/docs"
 
 # This app only means anything on a site with Frappe CRM: api/permissions.py
